@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cart | Amazon Clone{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Your Cart</h1>
+</section>
+
+{% if items %}
+    <section class="cart-layout">
+        <div class="cart-items">
+            {% for item in items %}
+                <article class="cart-row">
+                    <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
+                    <div>
+                        <h2>{{ item.product.name }}</h2>
+                        <p>${{ "%.2f"|format(item.product.price) }}</p>
+                        <form class="quantity-form" action="{{ url_for('update_cart', product_id=item.product.id) }}" method="post">
+                            <label for="quantity-{{ item.product.id }}">Qty</label>
+                            <input id="quantity-{{ item.product.id }}" type="number" name="quantity" min="0" value="{{ item.quantity }}">
+                            <button type="submit">Update</button>
+                        </form>
+                        <form action="{{ url_for('remove_from_cart', product_id=item.product.id) }}" method="post">
+                            <button class="link-button" type="submit">Remove</button>
+                        </form>
+                    </div>
+                    <strong>${{ "%.2f"|format(item.subtotal) }}</strong>
+                </article>
+            {% endfor %}
+        </div>
+        <aside class="summary">
+            <h2>Order Summary</h2>
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <strong>${{ "%.2f"|format(total) }}</strong>
+            </div>
+            <a class="checkout-button" href="{{ url_for('checkout') }}">Proceed to Checkout</a>
+        </aside>
+    </section>
+{% else %}
+    <p class="empty-state">Your cart is empty.</p>
+{% endif %}
+{% endblock %}

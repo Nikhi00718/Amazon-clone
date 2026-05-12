@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Order Placed | Amazon Clone{% endblock %}
+
+{% block content %}
+<section class="success-panel">
+    <h1>Order placed</h1>
+    <p>Your order number is <strong>#{{ order_id }}</strong>.</p>
+    <p>Total paid: <strong>${{ "%.2f"|format(total) }}</strong></p>
+    <a class="checkout-button" href="{{ url_for('index') }}">Continue Shopping</a>
+</section>
+{% endblock %}
